@@ -253,6 +253,8 @@ function render() {
 }
 function go(next) {
   if(dialog.open) dialog.close()
+  $('#celebrate').replaceChildren()
+  $('#toast').classList.remove('visible')
   payment=null
   page=next
   if(page!=='home' && !history.state?.inside) history.pushState({inside:true},'')

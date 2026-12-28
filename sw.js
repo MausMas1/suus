@@ -1,8 +1,8 @@
-const CACHE = 'suus-bioscoop-001'
+const CACHE = 'suus-bioscoop-002'
 const FILES = [
   './','index.html','app.js','store.js','ui.js','style.css','manifest.webmanifest',
   ...['draak','poes','zee','pop','zaal','popcorn','cola','ijs','nachos','sap','snoep'].map(id=>'assets/'+id+'.webp'),
-  'assets/ico-192.png','assets/ico-512.png','assets/nunito.woff2','assets/fredoka.woff2'
+  'assets/ico-192.png','assets/ico-512.png','assets/ico-maskable.png','assets/nunito.woff2','assets/fredoka.woff2'
 ]
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{

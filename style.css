@@ -111,14 +111,6 @@ main{width:100%;margin:0 auto}
 .bill .primary{margin-top:2.1dvh;padding:0 .4em;font-size:1.14em;border-radius:.9em}
 .skip{margin-top:.7em;font-size:.9em;min-height:42px}
 .theatre{position:relative;display:flex;flex-direction:column;justify-content:space-evenly;gap:1.8dvh;background:radial-gradient(ellipse at 50% 0%,#483d9670,transparent 58%),linear-gradient(0deg,#181336e8,#17123ae5);padding:2dvh 1vw 3dvh}
-.silver-screen{position:relative;align-self:center;width:86%;height:clamp(47px,9dvh,97px);display:flex;align-items:center;justify-content:center;color:#e6f4ff}
-.silver-screen svg{position:absolute;inset:0 0 auto;width:100%;height:69%;filter:drop-shadow(0 2px 4px #8cd6ff) drop-shadow(0 8px 14px #b5caff8c)}
-.silver-screen span{margin-top:5%;font-size:.78em;letter-spacing:.18em;text-transform:uppercase;font-weight:900;color:#d4d7ff}
-.seats{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(5px,1.4dvh,20px)}
-.seat-row{display:flex;align-items:center;justify-content:center;gap:clamp(2px,.58vw,12px)}
-.seat-row>b{color:#c3b9ec;width:1.25em;text-align:center;font-family:var(--display);font-size:1em;font-weight:560}
-.seat{width:clamp(43px,min(5.48vw,9.3dvh),92px);aspect-ratio:1;flex-shrink:1;min-width:0;min-height:44px}
-.seat:nth-of-type(4){margin-right:2.4vw}
 .chair,.legend i{--red1:#ff627a;--red2:#d5274b;--red3:#930f39;--edge:#ff8796;--inkSeat:#fff;background:linear-gradient(160deg,var(--red1),var(--red2) 85%);box-shadow:inset 0 -.19em 0 var(--red3),inset 0 .11em 0 var(--edge),0 3px 0 #07062682;color:var(--inkSeat)}
 .chair{width:81%;height:82%;display:flex;align-items:center;justify-content:center;border-radius:31% 31% 20% 20%;position:relative;font:620 1.08em/1 var(--display);padding-bottom:15%;text-shadow:0 1px 1px #44071b5e;transition:transform .13s}
 .chair::before,.chair::after{position:absolute;display:block;content:""}
@@ -315,8 +307,6 @@ dialog::backdrop{background:#04031ac9;backdrop-filter:blur(5px)}
   .extra{font-size:18px}
   .food-button img{height:min(14dvh,12vw)}
   .menu{gap:10px}
-  .seat-row{gap:.45vw}
-  .seat{width:5.7vw}
   .chair{font-size:1em}
   .money{gap:6px}
 }
@@ -364,10 +354,7 @@ dialog::backdrop{background:#04031ac9;backdrop-filter:blur(5px)}
   .pagebar{min-height:44px}
   .ticket-screen>h1,.pagebar h1{font-size:32px}
   .workspace{padding:1.4dvh 0 3dvh}
-  .seat{max-width:9.4dvh}
   .theatre{gap:5px;padding:1dvh 1vw}
-  .silver-screen{height:43px}
-  .seats{gap:3px}
   .food-button{gap:.2em}
   .food-button img{height:12.4dvh}
   .menu{gap:9px}
@@ -395,7 +382,6 @@ dialog::backdrop{background:#04031ac9;backdrop-filter:blur(5px)}
   .snack-label b{font-size:.97em}
   .amount{width:90%}
   .chair{font-size:15px}
-  .seat-row>b{font-size:.86em}
   .movie-meta{gap:.46em}
   .ticket-actions{font-size:.95em}
   .ticket-wrap{width:90vw}
@@ -438,11 +424,6 @@ dialog::backdrop{background:#04031ac9;backdrop-filter:blur(5px)}
   .back{font-size:15px;padding:0 .75em}
   .split{display:flex;flex-direction:column}
   .theatre{padding:10px 0 15px}
-  .seat{min-height:39px;width:9vw}
-  .seat-row{gap:.6vw}
-  .seat-row>b{width:1em}
-  .seat:nth-of-type(4){margin-right:2vw}
-  .silver-screen{height:48px}
   .legend{font-size:14px;gap:1em}
   .summary{padding:16px}
   .summary-head{display:none}

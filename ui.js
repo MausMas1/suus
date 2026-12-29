@@ -1,4 +1,7 @@
 const paths = {
+  house:'<path d="M3 11l9-8 9 8v9h-6v-6H9v6H3Z"/>',
+  print:'<path d="M6 9V3h12v6M6 18H3V9h18v9h-3M6 14h12v7H6zM17.5 11.5h.2"/>',
+  game:'<rect x="7" y="3" width="14" height="17" rx="3"/><path d="M3 7v12a3 3 0 0 0 3 3h10M14 7l1.5 3 3 .9-2.2 2.2.4 3-2.7-1.6-2.7 1.6.4-3L9.5 11l3-.9z"/>',
   ticket:'<path d="M3 5h18c.6 0 1 .5 1 1v3a3 3 0 0 0 0 6v3c0 .5-.4 1-1 1H3c-.6 0-1-.5-1-1v-3a3 3 0 0 0 0-6V6c0-.5.4-1 1-1Z"/><path d="M15 5v2m0 4v2m0 4v2"/>',
   sound:'<path d="M11 4 5.5 9H2v6h3.5l5.5 5zM15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>',
   mute:'<path d="M11 4 5.5 9H2v6h3.5l5.5 5zM16 9l6 6m0-6-6 6"/>',

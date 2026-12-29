@@ -4,37 +4,37 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-visual">
   <meta name="theme-color" content="#100e37">
-  <meta name="description" content="Speel bioscoopje met Suus. Kies een film, reserveer de stoelen en verkoop popcorn aan de kassa.">
+  <meta name="description" content="Kies een van negen speelplekken, speel met de kassa en typ in je eigen notitieboek. Alles blijft op deze tablet.">
   <meta name="robots" content="noindex,nofollow">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'self'; img-src 'self'; script-src 'self'; style-src 'self';">
-  <title>Suus de Bioscoop</title>
+  <title>Speelstad van Suze &amp; Lilou</title>
   <link rel="icon" type="image/png" href="assets/ico-192.png">
   <link rel="apple-touch-icon" href="assets/ico-192.png">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="preload" href="assets/fredoka.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/zaal.webp" as="image">
+  <link rel="preload" href="assets/plekken/plein.webp" as="image">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="speelstad.css">
   <script type="module" src="app.js"></script>
 </head>
 <body>
   <div id="sky" aria-hidden="true"></div>
   <header id="top">
     <div class="top-inner">
-      <button id="brand" data-do="home" aria-label="Suus de Bioscoop, naar de films">
-        <img src="assets/pop.webp" alt="" width="76" height="76">
-        <span><b>Suus</b> de Bioscoop</span>
-      </button>
-      <nav aria-label="Bioscoop">
+      <button id="brand" data-do="town" aria-label="Naar Speelstad"></button>
+      <nav aria-label="Speelstad">
+        <button id="notes" data-do="notes" class="glass" aria-label="Mijn notitieboek"><img src="assets/spullen/boek.webp" alt=""><span>Notitieboek</span></button>
+        <button id="idea" data-do="idea" class="glass"></button>
         <button id="bookings" data-do="orders" class="glass"></button>
         <button id="audio" data-do="sound" class="glass round"></button>
         <button id="screen" data-do="fullscreen" class="glass round" hidden></button>
       </nav>
     </div>
   </header>
-  <main id="stage"><div class="loading">De bioscoop gaat open…</div></main>
+  <main id="stage"><div class="loading">Speelstad gaat open…</div></main>
   <dialog id="dialog" aria-labelledby="modal-title"></dialog>
   <div id="toast" role="status" aria-live="polite"></div>
   <div id="celebrate" aria-hidden="true"></div>
-  <noscript>Schakel JavaScript in om de bioscoop te openen.</noscript>
+  <noscript>Schakel JavaScript in om Speelstad te openen.</noscript>
 </body>
 </html>

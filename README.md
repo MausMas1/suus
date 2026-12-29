@@ -21,8 +21,8 @@ Een Nederlandstalige speelstad voor een liggende tablet. Twee kinderen kunnen sa
 
 - Tik op een filmtijd. Op de groene bank zijn er drie plaatsen (1–3) en op de grijze bank rechts vier (4–7). Via **Naam bank** kun je de rechterbank later wit noemen. De stoelnummers blijven gelijk.
 - Rood is vrij, geel gekozen en grijs bezet. Kaartjes uit de oude zaal blijven onder **Oude opstelling** beschikbaar. Ze blokkeren de nieuwe stoelen niet.
-- Kies snacks met de plusknop of via het plaatje. Typ een verzonnen achternaam of tik op de dobbelsteen. Ook in de andere winkels kun je een naam verzinnen.
-- Tik bij **Pinnen** op de speelpas. Bij **Contant** tel je munten en briefjes. De kassa berekent het wisselgeld. Bij een film kun je ook **Later betalen** kiezen en via **Reserveringen** alsnog afrekenen.
+- Kies snacks met de plusknop of via het plaatje. Reken in elke winkel en in de bioscoop direct af zonder naam. Tik bij **Pinnen** op de speelpas. Bij **Contant** tel je munten en briefjes. De kassa berekent het wisselgeld.
+- Alleen bij **Later betalen** in de bioscoop vul je een achternaam in of verzin je er een met de dobbelsteen. Tik op **Reserveren**. Via **Reserveringen** kun je het kaartje later afrekenen zonder de naam opnieuw in te vullen.
 - Stempel een betaalde bestelling af. In de bioscoop laat je de bezoeker binnen, op het station knip je een kaartje.
 - Met **Reserveringen → Alle reserveringen wissen → Ja, wissen** verwijder je na een waarschuwing alle bioscoopreserveringen met hun snacks, ongeacht het zoekfilter. Losse snackbonnen, andere winkels en notities blijven staan.
 - **Nieuwe speeldag** maakt na extra bevestiging de gekozen voorstelling of de huidige winkel leeg. Vanuit **Alle bonnen** kun je alle kassa’s samen legen. Notities blijven altijd apart.

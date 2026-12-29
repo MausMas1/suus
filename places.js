@@ -6,7 +6,7 @@ export const cinema = 'bios'
 export const places = [
   {
     id: cinema, name:'Bioscoop', host:'Pop', color:'#ffbf52', ink:'#552245',
-    question:'Kies een film', counter:'Bestelling', label:'Snackbon', customer:'Achternaam',
+    question:'Kies een film', counter:'Bestelling', label:'Snackbon',
     action:'Laat binnen', stamp:'Binnen', cheer:'Veel plezier bij de film!',
     starter:'Schuif je knuffels aan op de banken. Wie controleert de kaartjes?',
     goods:[
@@ -20,7 +20,7 @@ export const places = [
   },
   {
     id:'friet', name:'Friettent', host:'Frits', color:'#ffac57', ink:'#752740',
-    question:'Wat mag het zijn?', counter:'Bestelling', label:'Afhaalbon', customer:'Naam voor de afhaalbon',
+    question:'Wat mag het zijn?', counter:'Bestelling', label:'Afhaalbon',
     action:'Geef mee', stamp:'Afgehaald', cheer:'Eet smakelijk!',
     starter:'Rol een puntzak van papier en scheur frietjes. Wie staat er aan het loket?',
     goods:[
@@ -34,7 +34,7 @@ export const places = [
   },
   {
     id:'ijs', name:'IJssalon', host:'Pip', color:'#ffa2cd', ink:'#843668',
-    question:'Welke smaak wil je?', counter:'IJscoupe', label:'IJsbon', customer:'Naam van de ijsfan',
+    question:'Welke smaak wil je?', counter:'IJscoupe', label:'IJsbon',
     action:'Serveer ijs', stamp:'Geserveerd', cheer:'Geniet van je ijsje!',
     starter:'Rol sokken op tot bolletjes ijs. Een kom en een lepel maken je ijssalon af.',
     goods:[
@@ -48,7 +48,7 @@ export const places = [
   },
   {
     id:'markt', name:'Supermarkt', host:'Bink', color:'#a9e967', ink:'#245643',
-    question:'Wat koop je?', counter:'Winkelmand', label:'Kassabon', customer:'Naam van de klant',
+    question:'Wat koop je?', counter:'Winkelmand', label:'Kassabon',
     action:'Pak in', stamp:'Ingepakt', cheer:'Veel plezier met de boodschappen!',
     starter:'Zet een paar lege verpakkingen op een rij. Wie doet de piep van de scanner?',
     goods:[
@@ -62,7 +62,7 @@ export const places = [
   },
   {
     id:'dokter', name:'Knuffeldokter', host:'Dokter Bo', color:'#78e5d7', ink:'#145567',
-    question:'Waar help je mee?', counter:'Knuffelzorg', label:'Knuffelpas', customer:'Naam van de knuffel',
+    question:'Waar help je mee?', counter:'Knuffelzorg', label:'Knuffelpas',
     action:'Stempel de pas', stamp:'Geholpen', cheer:'Een dikke knuffel voor de patiënt!',
     starter:'Een kussen is je bed. Zet een knuffel in de wachtkamer en vraag wat er scheelt.',
     goods:[
@@ -76,7 +76,7 @@ export const places = [
   },
   {
     id:'kapper', name:'Kapsalon', host:'Lola', color:'#e4a1ff', ink:'#59286c',
-    question:'Welk kapsel wordt het?', counter:'Kapperstoel', label:'Kappersbon', customer:'Naam van het model',
+    question:'Welk kapsel wordt het?', counter:'Kapperstoel', label:'Kappersbon',
     action:'Laat de spiegel zien', stamp:'Klaar', cheer:'Tijd voor de modeshow!',
     starter:'Zet een knuffel voor een spiegel. Je vingers zijn een kam en een nepschaar.',
     goods:[
@@ -90,7 +90,7 @@ export const places = [
   },
   {
     id:'post', name:'Postkantoor', host:'Ollie', color:'#ffc264', ink:'#673342',
-    question:'Wat verstuur je?', counter:'Postzak', label:'Verzendbewijs', customer:'Naam van de ontvanger',
+    question:'Wat verstuur je?', counter:'Postzak', label:'Verzendbewijs',
     action:'Bezorgd', stamp:'Bezorgd', cheer:'De post is er!',
     starter:'Geef de bank en de tafel een adres. Een lege doos wordt je brievenbus.',
     goods:[
@@ -104,7 +104,7 @@ export const places = [
   },
   {
     id:'trein', name:'Treinstation', host:'Tuut', color:'#83d9ff', ink:'#1c4080',
-    question:'Waar gaat de reis heen?', counter:'Reisplan', label:'Treinkaartje', customer:'Naam van de reiziger',
+    question:'Waar gaat de reis heen?', counter:'Reisplan', label:'Treinkaartje',
     action:'Knip het kaartje', stamp:'Geknipt', cheer:'Instappen, de trein vertrekt!',
     starter:'Leg kussens op de vloer als trein. Wie roept de haltes om? Neem je knuffel mee.',
     goods:[
@@ -118,7 +118,7 @@ export const places = [
   },
   {
     id:'speur', name:'Speurbureau', host:'Loep', color:'#efc27f', ink:'#453158',
-    question:'Wat neem je mee?', counter:'Speurtas', label:'Speurpas', customer:'Naam van de speurder',
+    question:'Wat neem je mee?', counter:'Speurtas', label:'Speurpas',
     action:'Zaak opgelost', stamp:'Opgelost', cheer:'Hoera, zaak opgelost!',
     starter:'Eén speurder kijkt even weg. Verplaats een knuffel in de kamer en geef één hint.',
     goods:[
@@ -136,4 +136,3 @@ export const placeOf = order => findPlace(order.place || cinema)
 export const goodsFor = order => placeOf(order).goods
 export const isMovieOrder = order => !order.place || order.place===cinema
 export const names = ['Sterrenstof','De Vries','Van Dijk','Wonder','Jansen','Dondersteen','De Leeuw','Maanstraal','De Flierefluiter','De Groot','Van de Berg','Pluis','Zonnestraal','Bakker']
-export const playNames = ['Snorremans','Juf Jippie','Pip Pindakaas','Bink','Kiki Koala','Kapitein Kous','Mevrouw Muis','Tante Toet','Baron Banaan','Professor Pluis','Meneer Maan']

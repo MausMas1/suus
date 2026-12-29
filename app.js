@@ -1,7 +1,7 @@
 import {films,price,banks,bankKey,seats,oldLayout,movie,items,sum,fresh,valid,busySeats,openDB,readAll,book,update,clearOrders} from './store.js'
 import {icon,img,esc,currency,number,btn,label,sparks,sound,toggleSound,effect,confetti} from './ui.js'
 
-import {places,cinema,findPlace,placeOf,goodsFor,isMovieOrder,names,playNames} from './places.js'
+import {places,cinema,findPlace,placeOf,isMovieOrder,names} from './places.js'
 import {cards} from './cards.js'
 import {notebook} from './notes.js'
 
@@ -227,14 +227,19 @@ function snacksScreen() {
     <aside class="summary">${summary()}</aside>
     </div></section>`
 }
-function nameControl() {
-  const optional=!basket.film, who=placeOf(basket).customer, hint=isMovieOrder(basket)?'een achternaam':'een naam'
-  return `<label for="name">${who}${optional?' <small>(mag leeg blijven)</small>':''}</label>
-    <div class="namer">
-    <div class="input-group">${icon('person')}
-    <input id="name" type="text" name="speelnaam" placeholder="Vul ${hint} in" value="${esc(basket.name)}" maxlength="40" autocapitalize="words" autocomplete="off" spellcheck="false" enterkeyhint="done" ${optional?'':'required'}></div>
-    ${btn('random',icon('dice')+'<span>Verzin er een</span>','glass random',label('Verzin '+hint))}</div>
-    <div class="hint" id="name-hint" aria-live="polite">Je mag ook een naam verzinnen.</div>`
+function reservationForm(amount) {
+  modal('Stoelen reserveren',`<p>Betaal ${amount} later via <b>Reserveringen</b>.</p>
+    <div class="customer">
+      <label for="name">Achternaam</label>
+      <div class="namer">
+        <div class="input-group">${icon('person')}
+          <input id="name" type="text" name="speelnaam" placeholder="Vul een achternaam in" value="${esc(basket.name)}" maxlength="40" autocapitalize="words" autocomplete="off" spellcheck="false" enterkeyhint="done" aria-describedby="name-hint" required>
+        </div>
+        ${btn('random',icon('dice')+'<span>Verzin er een</span>','glass random',label('Verzin een achternaam'))}
+      </div>
+      <div class="hint" id="name-hint" aria-live="polite">Je mag ook een naam verzinnen.</div>
+    </div>
+    <div class="actions">${btn('close','Terug')+btn('paid',icon('ticket')+'Reserveren','primary')}</div>`,'reserve-modal')
 }
 function methods(o) {
   return `<h2>Hoe wil je betalen?</h2>
@@ -249,7 +254,7 @@ function payScreen() {
   return `<section class="workspace">
     ${pagebar('De kassa',isMovieOrder(basket)?'Snacks':'Terug')}
     <div class="split"><div class="checkout panel">
-      <div class="customer">${nameControl()}</div><div class="payment-methods">${methods(basket)}</div>
+      <div class="payment-methods">${methods(basket)}</div>
     </div><aside class="summary">${summary()}</aside></div>
     </section>`
 }
@@ -261,7 +266,8 @@ const filmIdeas={
 function ticketScreen(o,justBooked=false) {
   if(!o) return ordersScreen()
   const f=movie(o), paid=!!o.method, p=placeOf(o), bios=isMovieOrder(o)
-  const head=justBooked?(o.admitted?p.stamp+'!':f?'Gereserveerd!':'Bedankt!'):(f?'Je kaartje':'Je bon')
+  const confirmation=o.admitted?p.stamp+'!':!paid?'Gereserveerd!':f?'Betaald!':'Bedankt!'
+  const head=justBooked?confirmation:(f?'Je kaartje':'Je bon')
   const bought=items(o), idea=f?filmIdeas[f.id]:bought[(o.id-1)%bought.length]?.play
   const exit=justBooked&&!paidExisting?btn('next','Volgende klant'+icon('arrow'),'primary'):btn('orders','Naar overzicht'+icon('arrow'),'primary')
   const stamp=paid && !o.admitted && (f||!bios)
@@ -315,13 +321,13 @@ function orderList() {
         (!venue?p.name+' · ':'')+items(o).map(n=>o.cart[n.id]+'× '+n.name).join(', ')}</span></span>
       <span class="order-state">${o.admitted?pill(p.stamp,'green'):o.method?pill('Betaald','green'):pill('Nog betalen','orange')}</span>
       <b>${currency(o.total)}</b>${icon('right')}`,'order',`data-id="${o.id}"`)
-  }).join('') || `<div class="none">${img('spullen/loep')}<h2>Niets gevonden</h2><p>Probeer een andere naam of kies Alles.</p></div>`
+  }).join('') || `<div class="none">${img('spullen/loep')}<h2>Niets gevonden</h2><p>Zoek op bonnummer of kies Alles.</p></div>`
 }
 function ordersScreen() {
   const bios=venue===cinema, data=sales()
   const filters=bios?[['tickets','Kaartjes'],['open','Nog betalen'],['snacks','Snackbonnen']]:
     venue?[['new','Nieuw'],['done',shop().stamp]]:[['tickets','Kaartjes'],['open','Nog betalen']]
-  const search=bios?'Zoek naam of film':venue?'Zoek naam of artikel':'Zoek naam of speelplek'
+  const search=bios?'Zoek naam of film':venue?'Zoek bon of artikel':'Zoek bon of speelplek'
   const count=bios?data.reduce((n,o)=>n+o.seats.length,0):data.length
   const unit=bios?(count===1?'kaartje':'kaartjes'):(count===1?'bon':'bonnen')
   return `<section class="workspace order-screen">
@@ -417,22 +423,19 @@ function offlineInfo() {
   <p>Alle bonnen en notities blijven alleen in deze browser op deze tablet. Als je de sitegegevens wist, verdwijnen ze. Gebruik voor het spel verzonnen namen.</p>
   <div class="actions">${promptInstall?btn('install',icon('save')+'Installeren','primary'):btn('close','Oké','primary')}</div>`)
 }
-function validateName() {
+function reservationName() {
   const el=$('#name')
-  if(!el) return false
-  basket.name=el.value.trim()
-  if(basket.film && !basket.name) {
-    $('#name-hint').textContent='Vul eerst een achternaam in of tik op de dobbelsteen.'
+  const name=el.value.trim()
+  if(!name) {
+    $('#name-hint').textContent='Vul een achternaam in of tik op de dobbelsteen.'
     $('#name-hint').classList.add('error')
     el.setAttribute('aria-invalid','true')
     el.focus()
-    return false
   }
-  return true
+  return name
 }
 function pay(method) {
   const existing=page==='ticket'
-  if(!existing&&!validateName()) return
   const o=existing?find(activeId):basket
   payment={method,received:0,coins:[],total:existing?o.total:sum(o),id:existing?activeId:null}
   const amount=currency(payment.total)
@@ -448,10 +451,7 @@ function pay(method) {
       <div class="actions small-actions">${btn('undoMoney',icon('back')+'Eén terug','plain')+btn('exact','Gepast betalen','plain')}</div>
       ${btn('paid','Afrekenen'+icon('check'),'primary wide','disabled')}`,'cash-modal')
     updateCash()
-  } else {
-    modal('Alleen reserveren?',`<p>De stoelen voor <b>${esc(o.name)}</b> blijven bezet. Je ontvangt later nog <b>${amount}</b> via Reserveringen.</p>
-      <div class="actions">${btn('close','Terug')+btn('paid',icon('ticket')+'Reserveren','primary')}</div>`)
-  }
+  } else reservationForm(amount)
 }
 function updateCash() {
   const {received,total}=payment, toPay=total-received
@@ -487,7 +487,9 @@ async function commit(run,after) {
 async function finish() {
   const p=payment
   if(!p||saving||(p.method==='cash' && p.received<p.total)) return
-  await commit(()=>p.id?update(p.id,p.method):book(basket,p.method),o=>{
+  const name=p.method===''?reservationName():''
+  if(p.method===''&&!name) return
+  await commit(()=>p.id?update(p.id,p.method):book({...basket,name},p.method),o=>{
     change=p.method==='cash'?p.received-p.total:0
     activeId=o.id; paidExisting=!!p.id
     if(!paidExisting) { basket=fresh(venue); previous=homeOf(venue) }
@@ -548,11 +550,9 @@ function adjust(id,step) {
   refreshSummary()
 }
 function nameChanged() {
-  basket.name=$('#name').value
   $('#name').removeAttribute('aria-invalid')
   $('#name-hint').classList.remove('error')
   $('#name-hint').textContent='Je mag ook een naam verzinnen.'
-  keep()
 }
 function showOrders() {
   if(!['orders','ticket','success'].includes(page)) previous=page
@@ -604,7 +604,8 @@ document.addEventListener('click',async event=>{
     case 'plus': case 'minus': adjust(id,act==='plus'?1:-1); break
     case 'toPay': go('pay'); break
     case 'random': {
-      $('#name').value=choice((isMovieOrder(basket)?names:playNames).filter(n=>n!==basket.name))
+      const input=$('#name')
+      input.value=choice(names.filter(n=>n!==input.value))
       nameChanged(); break
     }
     case 'pin': case 'cash': pay(act); break
@@ -661,6 +662,11 @@ document.addEventListener('keydown',e=>{
 })
 dialog.addEventListener('click',e=>{if(e.target===dialog && !saving) dialog.close()})
 dialog.addEventListener('cancel',e=>{if(saving)e.preventDefault()})
+dialog.addEventListener('close',()=>{
+  if(dialog.open) return
+  payment=null
+  dialog.replaceChildren()
+})
 document.addEventListener('fullscreenchange',updateHeader)
 window.addEventListener('popstate',()=>{
   if(!ready||saving||page==='town') return

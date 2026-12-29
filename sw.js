@@ -1,4 +1,4 @@
-const CACHE = 'suus-bioscoop-003'
+const CACHE = 'suus-bioscoop-004'
 const FILES = [
   './','index.html','app.js','store.js','ui.js','places.js','cards.js','notes.js','style.css','speelstad.css','manifest.webmanifest','speelkaarten.pdf',
   ...['draak','poes','zee','pop','zaal','popcorn','cola','ijs','nachos','sap','snoep'].map(id=>'assets/'+id+'.webp'),

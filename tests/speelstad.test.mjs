@@ -5,7 +5,32 @@ import {readFileSync, readdirSync} from 'node:fs'
 import {runInNewContext} from 'node:vm'
 import {places, placeOf} from '../places.js'
 import {cards} from '../cards.js'
-import {banks, seats, oldLayout, busySeats, valid, sum, fresh} from '../store.js'
+import {banks, seats, oldLayout, busySeats, valid, sum, fresh, prepareOrder} from '../store.js'
+
+test('Alle directe betalingen gaan zonder naam, ook een film met snacks',()=>{
+  const film={...fresh(),film:'poes',time:'13:30',seats:['2'],cart:{cola:1}}
+  for (const method of ['pin','cash']) {
+    const paid=prepareOrder(film,method)
+    assert.equal(paid.name,'')
+    assert.equal(paid.total,7)
+    assert.deepEqual(paid.keys,['poes/13:30/2'])
+    assert.equal(prepareOrder({...film,name:'Oud kladje'},method).name,'')
+    for (const p of places) {
+      const sale={...fresh(p.id),cart:{[p.goods[0].id]:1}}
+      assert.equal(prepareOrder(sale,method).name,'')
+      assert.equal(prepareOrder({...sale,name:'Oud kladje'},method).name,'')
+    }
+  }
+  assert.throws(()=>prepareOrder({...film,seats:[]},'pin'),/incomplete/)
+  assert.throws(()=>prepareOrder(film,'anders'),/incomplete/)
+})
+test('Alleen reserveren voor een film vraagt om een achternaam',()=>{
+  const film={...fresh(),film:'poes',time:'13:30',seats:['2']}
+  assert.throws(()=>prepareOrder(film,''),/incomplete/)
+  assert.throws(()=>prepareOrder({...film,name:'   '},''),/incomplete/)
+  assert.throws(()=>prepareOrder({...fresh(),cart:{cola:1},name:'Test'},''),/incomplete/)
+  assert.equal(prepareOrder({...film,name:'  De Vries '},'').name,'De Vries')
+})
 
 test('De twee banken hebben zeven unieke plaatsen. Oude kaartjes houden ze vrij.',()=>{
   assert.deepEqual(banks.map(b=>b.seats.length),[3,4])

@@ -142,7 +142,15 @@ output{font:580 1.45em/1 var(--display)}
 /* Kassa */
 .checkout{display:flex;flex-direction:column;justify-content:space-evenly;padding:clamp(16px,2.4vw,40px);gap:3dvh}
 .customer label,.payment-methods h2,.later-modal h2:not(#modal-title){font:580 clamp(21px,2.52vw,38px)/1.1 var(--display);display:block;margin-bottom:1.75dvh}
-.customer label small{font-size:.67em;color:var(--sub)}
+.checkout .payment-methods{text-align:center}
+.checkout .payment-methods h2{margin-bottom:clamp(18px,4dvh,42px)}
+.checkout .method{min-height:clamp(125px,25dvh,228px)}
+.checkout .play-note{margin-top:clamp(18px,4dvh,42px)}
+.reserve-modal{width:min(92vw,660px)}
+.reserve-modal .customer{text-align:left}
+.reserve-modal .customer label{font-size:1.13em}
+.reserve-modal .namer{align-items:stretch}
+.reserve-modal input{font-size:1em}
 .input-group{position:relative;display:flex;align-items:center;min-width:0;flex:1}
 .input-group .icon{position:absolute;left:.88em;color:#64558e;pointer-events:none}
 input,select{min-width:0;padding:0 .9em;user-select:text;-webkit-user-select:text;background:#faf9ff;color:#241943;border:2px solid #bfb4f7;border-radius:.9em;width:100%;height:clamp(50px,8.2dvh,76px);font-size:1.1em;font-weight:820}

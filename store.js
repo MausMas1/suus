@@ -64,11 +64,17 @@ export function readAll() {
     req.onsuccess = () => done(req.result.reverse())
   })
 }
-export function book(o,method) {
-  if (!valid(o) || !sum(o) || (o.film && (!o.seats.length || !o.name.trim())) ||
-      (!o.film && !method) || !['','pin','cash'].includes(method)) throw new Error('incomplete')
-  const record = {...o, name:o.name.trim(), method, admitted:false, total:sum(o),
+export function prepareOrder(basket,method) {
+  // Een directe verkoop neemt nooit een naam uit een oude of afgebroken bestelling mee.
+  const reserve = method === ''
+  const o = reserve ? basket : {...basket, name:''}
+  if (!valid(o) || !sum(o) || (o.film && !o.seats.length) ||
+      (reserve ? !o.film || !o.name.trim() : !['pin','cash'].includes(method))) throw new Error('incomplete')
+  return {...o, name:o.name.trim(), method, admitted:false, total:sum(o),
     keys:o.seats.map(s => [o.film,o.time,s].join('/'))}
+}
+export function book(o,method) {
+  const record = prepareOrder(o,method)
   return access('readwrite',(store,done) => {
     const req = store.add(record)
     req.onsuccess = () => done({...record,id:req.result})
